@@ -1,8 +1,13 @@
-FROM ghcr.io/home-assistant/base:3.24
+FROM influxdb:2
 
-RUN apk add --no-cache su-exec
+ENV INFLUXD_BOLT_PATH=/data/influxd.bolt
+ENV INFLUXD_ENGINE_PATH=/data/engine
+ENV INFLUXD_SQLITE_PATH=/data/influxd.sqlite
+
+USER root
 
 COPY run.sh /run.sh
-RUN chmod a+x /run.sh
+RUN chmod +x /run.sh
 
-CMD ["/run.sh"]
+ENTRYPOINT ["/run.sh"]
+CMD ["influxd"]
