@@ -1,4 +1,3 @@
-
 FROM influxdb:2
 
 ENV INFLUXD_BOLT_PATH=/data/influxd.bolt
