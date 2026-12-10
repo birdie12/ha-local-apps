@@ -1,16 +1,13 @@
 
-#!/usr/bin/with-contenv bashio
+#!/bin/sh
+set -eu
 
-set -e
+echo "Bereite InfluxDB-Datenverzeichnis vor..."
 
-bashio::log.info "Initialisiere InfluxDB 2..."
-
-# InfluxDB-Datenverzeichnis vorbereiten
 mkdir -p /data/engine
 
-# Rechte für den InfluxDB-Benutzer setzen
 chown -R influxdb:influxdb /data
 
-bashio::log.info "Starte InfluxDB 2..."
+echo "Starte offiziellen InfluxDB-Einstiegspunkt..."
 
-exec su-exec influxdb influxd
+exec /entrypoint.sh "$@"
