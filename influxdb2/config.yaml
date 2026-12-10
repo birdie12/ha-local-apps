@@ -1,0 +1,16 @@
+name: "InfluxDB 2"
+slug: "influxdb2_local"
+version: "1.0.0"
+description: "InfluxDB 2.x für Home Assistant"
+startup: application
+boot: auto
+init: false
+
+arch:
+  - amd64
+
+ports:
+  8086/tcp: 8086
+
+ports_description:
+  8086/tcp: "InfluxDB Weboberfläche und API"
